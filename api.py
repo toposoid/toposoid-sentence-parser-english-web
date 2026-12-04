@@ -24,12 +24,15 @@ import ToposoidCommon as tc
 from typing import Optional
 LOG = tc.LogUtils(__name__)
 import traceback
+from middleware import ErrorHandlingMiddleware
 
 
 app = FastAPI(
     title="toposoid-sentence-parser-english-web",
     version="0.6-SNAPSHOT"
 )
+app.add_middleware(ErrorHandlingMiddleware)
+
 parser = SentenceParser()
 
 app.add_middleware(
