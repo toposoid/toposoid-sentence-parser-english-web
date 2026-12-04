@@ -23,6 +23,7 @@ from fastapi.encoders import jsonable_encoder
 from ToposoidCommon.model import StatusInfo, TransversalState
 import ToposoidCommon as tc
 LOG = tc.LogUtils(__name__)
+IN_MEMORY_DB_UTILS =  tc.InMemoryDbUtils()
 
 class ErrorHandlingMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next) -> Response:
@@ -30,7 +31,7 @@ class ErrorHandlingMiddleware(BaseHTTPMiddleware):
         try:
             if header_value:
                 transversalState = TransversalState.parse_raw(header_value.replace("'", "\""))
-                if not tc.InMemoryDbUtils.checkAPIToken(transversalState):
+                if not IN_MEMORY_DB_UTILS.checkAPIToken(transversalState):
                     raise Exception("An invalid TransversalState was detected.")                               
             else:
                 raise Exception("An invalid TransversalState was detected.")                           

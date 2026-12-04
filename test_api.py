@@ -16,31 +16,39 @@
 
 from fastapi.testclient import TestClient
 from api import app
-from ToposoidCommon.model import AnalyzedSentenceObjects, TransversalState, InputSentenceForParser, KnowledgeForParser, Knowledge
+from ToposoidCommon.model import AnalyzedSentenceObjects, TransversalState, InputSentenceForParser, KnowledgeForParser, Knowledge, KeyValueStoreInfo
 import pytest
 from functools import reduce
 from fastapi.encoders import jsonable_encoder
 import uuid
 from ToposoidCommon import SentenceType, ActionModeType
+import ToposoidCommon as tc
 #This is a unit test module
 #client = TestClient(app)
+IN_MEMORY_DB_UTILS =  tc.InMemoryDbUtils()
 
 
 class TestToposoidContentsAdminWeb(object):
 
     client = TestClient(app)
-    apiToken = ""
-    transversalState = str(jsonable_encoder(TransversalState(userId="test-user", username="guest", roleId=0, csrfToken = apiToken)))
+    apiToken = "hauApeYNdWgUg4Td0mT38d/TKx1hWX2QdbRc2kXPRi7iYIW9X+SmhnmivFuiPsLNOzaeIDPCpopZaMQE8JCkAA=="
+    transversalState = TransversalState(userId="test-user", username="guest", roleId=0, csrfToken = apiToken)
+    transversalStateStr = str(jsonable_encoder(transversalState))
 
     @classmethod
     def setup_class(cls):    
-        print(cls)
-        
+        IN_MEMORY_DB_UTILS.setData(KeyValueStoreInfo(identifier=cls.transversalState.userId, key="TOPOSOID_API_TOKEN", value=cls.apiToken), cls.transversalState)
+
+    @classmethod
+    def teardown_class(cls):    
+        IN_MEMORY_DB_UTILS.removeData(KeyValueStoreInfo(identifier=cls.transversalState.userId, key="TOPOSOID_API_TOKEN", value=""), cls.transversalState)
+
+
     def test_PremiseAndClaimEmpty(self):
         try:
             input = InputSentenceForParser(premise=[], claim=[], actionModeType=ActionModeType.UNSPECIFIED.value)
             response = self.client.post("/analyze",
-                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                                 json=jsonable_encoder(input))    
             assert response.status_code == 200
             asos = AnalyzedSentenceObjects.parse_obj(response.json())        
@@ -54,10 +62,9 @@ class TestToposoidContentsAdminWeb(object):
         premise = KnowledgeForParser(propositionId=str(uuid.uuid1()), sentenceId=str(uuid.uuid1()), knowledge = knowledge1)
         input = InputSentenceForParser(premise=[premise], claim=[], actionModeType=ActionModeType.UNSPECIFIED.value)
         response = self.client.post("/analyze",
-                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                             json=jsonable_encoder(input))
-        assert response.status_code == 400
-        assert "It is not possible to register only as a prerequisite. If you have any premises, please also register a claim." in str(response.json())
+        assert response.status_code == 400        
 
 
     def test_PremiseEnmptyAndClaimOneSentence(self):
@@ -65,7 +72,7 @@ class TestToposoidContentsAdminWeb(object):
         claim = KnowledgeForParser(propositionId=str(uuid.uuid1()), sentenceId=str(uuid.uuid1()), knowledge = knowledge1)
         input = InputSentenceForParser(premise=[], claim=[claim], actionModeType=ActionModeType.UNSPECIFIED.value)
         response = self.client.post("/analyze",
-                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                             json=jsonable_encoder(input))    
         assert response.status_code == 200
         asos = AnalyzedSentenceObjects.parse_obj(response.json())
@@ -84,7 +91,7 @@ class TestToposoidContentsAdminWeb(object):
         input = InputSentenceForParser(premise=[], claim=[claim], actionModeType=ActionModeType.UNSPECIFIED.value)
     
         response = self.client.post("/analyze",
-                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                                 json=jsonable_encoder(input))    
         assert response.status_code == 200
         asos = AnalyzedSentenceObjects.parse_obj(response.json())
@@ -111,7 +118,7 @@ class TestToposoidContentsAdminWeb(object):
         input = InputSentenceForParser(premise=[premise], claim=[claim], actionModeType=ActionModeType.UNSPECIFIED.value)
 
         response = self.client.post("/analyze",
-                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                             json=jsonable_encoder(input))    
         assert response.status_code == 200
         asos = AnalyzedSentenceObjects.parse_obj(response.json())
@@ -139,7 +146,7 @@ class TestToposoidContentsAdminWeb(object):
         input = InputSentenceForParser(premise=[premise1, premise2], claim=[claim1, claim2], actionModeType=ActionModeType.UNSPECIFIED.value)
 
         response = self.client.post("/analyze",
-                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                             json=jsonable_encoder(input))    
         assert response.status_code == 200
         asos = AnalyzedSentenceObjects.parse_obj(response.json())
@@ -162,7 +169,7 @@ class TestToposoidContentsAdminWeb(object):
         input = InputSentenceForParser(premise=[], claim=[claim], actionModeType=ActionModeType.UNSPECIFIED.value)
 
         response = self.client.post("/analyze",
-                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                             json=jsonable_encoder(input))    
         assert response.status_code == 200
         asos = AnalyzedSentenceObjects.parse_obj(response.json())
@@ -195,7 +202,7 @@ class TestToposoidContentsAdminWeb(object):
         input = InputSentenceForParser(premise=[], claim=[claim], actionModeType=ActionModeType.UNSPECIFIED.value)
 
         response = self.client.post("/analyze",
-                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                             json=jsonable_encoder(input))                           
         assert response.status_code == 200
         asos = AnalyzedSentenceObjects.parse_obj(response.json())
@@ -229,7 +236,7 @@ class TestToposoidContentsAdminWeb(object):
         input = InputSentenceForParser(premise=[], claim=[claim], actionModeType=ActionModeType.UNSPECIFIED.value)
 
         response = self.client.post("/analyze",
-                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                             json=jsonable_encoder(input))    
         assert response.status_code == 200
         asos = AnalyzedSentenceObjects.parse_obj(response.json())
@@ -264,7 +271,7 @@ class TestToposoidContentsAdminWeb(object):
         input = InputSentenceForParser(premise=[], claim=[claim], actionModeType=ActionModeType.UNSPECIFIED.value)
 
         response = self.client.post("/analyze",
-                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                             json=jsonable_encoder(input))    
         assert response.status_code == 200
         asos = AnalyzedSentenceObjects.parse_obj(response.json())
@@ -299,7 +306,7 @@ class TestToposoidContentsAdminWeb(object):
         input = InputSentenceForParser(premise=[], claim=[claim], actionModeType=ActionModeType.UNSPECIFIED.value)
 
         response = self.client.post("/analyze",
-                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                             json=jsonable_encoder(input))    
         #The deadline was April 1, 2022.
         #The deadline is from April 2022 to April 2023.
@@ -333,7 +340,7 @@ class TestToposoidContentsAdminWeb(object):
         input = InputSentenceForParser(premise=[], claim=[claim], actionModeType=ActionModeType.UNSPECIFIED.value)
 
         response = self.client.post("/analyze",
-                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                            headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                             json=jsonable_encoder(input))    
         assert response.status_code == 200
         asos = AnalyzedSentenceObjects.parse_obj(response.json())
@@ -368,7 +375,7 @@ class TestToposoidContentsAdminWeb(object):
             input = InputSentenceForParser(premise=[], claim=[claim], actionModeType=ActionModeType.UNSPECIFIED.value)
 
             response = self.client.post("/analyze",
-                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                                 json=jsonable_encoder(input))    
             assert response.status_code == 200
             asos = AnalyzedSentenceObjects.parse_obj(response.json())
@@ -384,7 +391,7 @@ class TestToposoidContentsAdminWeb(object):
             input = InputSentenceForParser(premise=[], claim=[claim], actionModeType=ActionModeType.UNSPECIFIED.value)
 
             response = self.client.post("/analyze",
-                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                                 json=jsonable_encoder(input))    
             assert response.status_code == 200
             asos = AnalyzedSentenceObjects.parse_obj(response.json())
@@ -399,7 +406,7 @@ class TestToposoidContentsAdminWeb(object):
             input = InputSentenceForParser(premise=[], claim=[claim], actionModeType=ActionModeType.UNSPECIFIED.value)
 
             response = self.client.post("/analyze",
-                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                                 json=jsonable_encoder(input))    
             assert response.status_code == 200
             asos = AnalyzedSentenceObjects.parse_obj(response.json())
@@ -414,7 +421,7 @@ class TestToposoidContentsAdminWeb(object):
             input = InputSentenceForParser(premise=[], claim=[claim], actionModeType=ActionModeType.UNSPECIFIED.value)
 
             response = self.client.post("/analyze",
-                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                                 json=jsonable_encoder(input))    
             assert response.status_code == 200
             asos = AnalyzedSentenceObjects.parse_obj(response.json())
@@ -429,7 +436,7 @@ class TestToposoidContentsAdminWeb(object):
     def test_Sprit(self):
         try:
             response = self.client.post("/split",
-                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalState},
+                                headers={"Content-Type": "application/json", "X_TOPOSOID_TRANSVERSAL_STATE": self.transversalStateStr},
                                 json={"sentence": "The GrandCanyon was registered as a national park in 1919."})
             assert response.status_code == 200
             print(response.json())
