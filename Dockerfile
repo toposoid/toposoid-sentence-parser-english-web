@@ -18,7 +18,8 @@ RUN apt-get update \
 && sed s/__##GIT_BRANCH##__/${TARGET_BRANCH}/g pyproject.toml.template > pyproject.toml \
 && uv sync \
 && uv add git+https://github.com/toposoid/toposoid-python-lib.git@${TARGET_BRANCH}#egg=ToposoidCommon \
-&& uv run -- spacy download ${PIPELINES_MODEL}
+&& uv run -- spacy download ${PIPELINES_MODEL} \
+&& mkdir -p /tmp/share
 
 
 COPY ./docker-entrypoint.sh /app/
