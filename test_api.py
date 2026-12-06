@@ -34,12 +34,12 @@ class TestToposoidContentsAdminWeb(object):
     client = TestClient(app)
     apiToken = "hauApeYNdWgUg4Td0mT38d/TKx1hWX2QdbRc2kXPRi7iYIW9X+SmhnmivFuiPsLNOzaeIDPCpopZaMQE8JCkAA=="
     transversalStateOnInitialState = TransversalState(userId="ossuser", username="guest", roleId=0, csrfToken = RSA_UTILS.encrypt("ossuser"+apiToken))
-    transversalState = TransversalState(userId="test-user", username="guest", roleId=0, csrfToken = apiToken)
+    transversalState = TransversalState(userId="ossuser", username="guest", roleId=0, csrfToken = apiToken)
     transversalStateStr = str(jsonable_encoder(transversalState))
 
     @classmethod
     def setup_class(cls):    
-        IN_MEMORY_DB_UTILS.setData(KeyValueStoreInfo(identifier=cls.transversalState.userId, key="TOPOSOID_API_TOKEN", value=cls.apiToken), cls.transversalStateOnInitialState)
+        IN_MEMORY_DB_UTILS.getData(KeyValueStoreInfo(identifier=cls.transversalState.userId, key="TOPOSOID_API_TOKEN", value=""), cls.transversalStateOnInitialState)
 
     @classmethod
     def teardown_class(cls):    
