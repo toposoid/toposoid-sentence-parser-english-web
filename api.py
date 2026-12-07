@@ -24,7 +24,8 @@ import ToposoidCommon as tc
 from typing import Optional
 LOG = tc.LogUtils(__name__)
 import traceback
-from middleware import ErrorHandlingMiddleware
+from ToposoidCommon.ErrorHandlingMiddleware import ErrorHandlingMiddleware
+#from middleware import ErrorHandlingMiddleware
 
 
 app = FastAPI(
