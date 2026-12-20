@@ -5,15 +5,13 @@ This Microservice analyzes dependency's structure of English sentences and outpu
 
 [![Test And Build](https://github.com/toposoid/toposoid-sentence-parser-english-web/actions/workflows/action.yml/badge.svg)](https://github.com/toposoid/toposoid-sentence-parser-english-web/actions/workflows/action.yml)
 
-<img width="1071" alt="Image" src="https://github.com/user-attachments/assets/133f018d-c17c-4fa6-adb1-ca73f839661e" />
-
 ## Requirements
-* Docker version 20.10.x, or later
-* docker-compose version 1.22.x
+* Docker version 29.4.x, or later
+* docker-compose version 5.1.x
 
 ### Memory requirements For Standalone
 * Required: at least 3GB of RAM
-* Required: at least 1.48GB of HDD(Docker Image Size)
+* Required: at least 2.28GB of HDD(Docker Image Size)
 
 ## Setup For Standalone
 ```bssh
@@ -22,8 +20,9 @@ docker-compose up -d
 The first startup takes a long time until docker pull finishes.
 
 ## Usage
+- Execute the following on the Docker host.
 ```bash
-curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"test-user", "username":"guest", "roleId":0, "csrfToken":""}' -d '{
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-sentence-parser-english-web/ {print $1}') bash -c "cd /app/toposoid-sentence-parser-english-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
   "premise": [],
   "claim": [
     {
@@ -54,6 +53,11 @@ curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STAT
 }' http://localhost:9007/analyze
 ```
 Currently, isNegativeSentence is always set to false when registering data.
+
+## Output
+```json
+
+```
 
 ## Note
 * This microservice uses 9007 as the default port.
