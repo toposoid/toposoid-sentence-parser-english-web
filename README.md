@@ -57,7 +57,265 @@ Currently, isNegativeSentence is always set to false when registering data.
 
 ## Output
 ```json
-
+{
+  "analyzedSentenceObjects": [
+    {
+      "nodeMap": {
+        "4a2994a1-ec7a-438b-a290-0cfb563a5170-0": {
+          "nodeId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-0",
+          "propositionId": "612bf3d6-bdb5-47b9-a3a6-185015c8c414",
+          "sentenceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170",
+          "predicateArgumentStructure": {
+            "currentId": 0,
+            "parentId": 1,
+            "isMainSection": true,
+            "surface": "This",
+            "normalizedName": "this",
+            "dependType": "-",
+            "caseType": "nsubj",
+            "isDenialWord": false,
+            "isConditionalConnection": false,
+            "normalizedNameYomi": "",
+            "surfaceYomi": "",
+            "modalityType": "-",
+            "parallelType": "-",
+            "nodeType": 1,
+            "morphemes": [
+              "PRON"
+            ],
+            "caseGroupType": 0,
+            "casePhraseId": "",
+            "casePhrase": ""
+          },
+          "localContext": {
+            "lang": "en_US",
+            "namedEntities": {},
+            "rangeExpressions": {
+              "": {}
+            },
+            "categories": {},
+            "domains": {},
+            "knowledgeFeatureReferences": [],
+            "properNouns": {}
+          }
+        },
+        "4a2994a1-ec7a-438b-a290-0cfb563a5170-1": {
+          "nodeId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-1",
+          "propositionId": "612bf3d6-bdb5-47b9-a3a6-185015c8c414",
+          "sentenceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170",
+          "predicateArgumentStructure": {
+            "currentId": 1,
+            "parentId": 1,
+            "isMainSection": true,
+            "surface": "is",
+            "normalizedName": "be",
+            "dependType": "-",
+            "caseType": "ROOT",
+            "isDenialWord": false,
+            "isConditionalConnection": false,
+            "normalizedNameYomi": "",
+            "surfaceYomi": "",
+            "modalityType": "-",
+            "parallelType": "-",
+            "nodeType": 1,
+            "morphemes": [
+              "AUX"
+            ],
+            "caseGroupType": 0,
+            "casePhraseId": "",
+            "casePhrase": ""
+          },
+          "localContext": {
+            "lang": "en_US",
+            "namedEntities": {},
+            "rangeExpressions": {
+              "": {}
+            },
+            "categories": {},
+            "domains": {},
+            "knowledgeFeatureReferences": [],
+            "properNouns": {}
+          }
+        },
+        "4a2994a1-ec7a-438b-a290-0cfb563a5170-2": {
+          "nodeId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-2",
+          "propositionId": "612bf3d6-bdb5-47b9-a3a6-185015c8c414",
+          "sentenceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170",
+          "predicateArgumentStructure": {
+            "currentId": 2,
+            "parentId": 3,
+            "isMainSection": true,
+            "surface": "a",
+            "normalizedName": "a",
+            "dependType": "-",
+            "caseType": "det",
+            "isDenialWord": false,
+            "isConditionalConnection": false,
+            "normalizedNameYomi": "",
+            "surfaceYomi": "",
+            "modalityType": "-",
+            "parallelType": "-",
+            "nodeType": 1,
+            "morphemes": [
+              "DET"
+            ],
+            "caseGroupType": 0,
+            "casePhraseId": "",
+            "casePhrase": ""
+          },
+          "localContext": {
+            "lang": "en_US",
+            "namedEntities": {},
+            "rangeExpressions": {
+              "": {}
+            },
+            "categories": {},
+            "domains": {},
+            "knowledgeFeatureReferences": [],
+            "properNouns": {}
+          }
+        },
+        "4a2994a1-ec7a-438b-a290-0cfb563a5170-3": {
+          "nodeId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-3",
+          "propositionId": "612bf3d6-bdb5-47b9-a3a6-185015c8c414",
+          "sentenceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170",
+          "predicateArgumentStructure": {
+            "currentId": 3,
+            "parentId": 1,
+            "isMainSection": true,
+            "surface": "test",
+            "normalizedName": "test",
+            "dependType": "-",
+            "caseType": "attr",
+            "isDenialWord": false,
+            "isConditionalConnection": false,
+            "normalizedNameYomi": "",
+            "surfaceYomi": "",
+            "modalityType": "-",
+            "parallelType": "-",
+            "nodeType": 1,
+            "morphemes": [
+              "NOUN"
+            ],
+            "caseGroupType": 0,
+            "casePhraseId": "",
+            "casePhrase": ""
+          },
+          "localContext": {
+            "lang": "en_US",
+            "namedEntities": {},
+            "rangeExpressions": {
+              "": {}
+            },
+            "categories": {},
+            "domains": {},
+            "knowledgeFeatureReferences": [],
+            "properNouns": {}
+          }
+        },
+        "4a2994a1-ec7a-438b-a290-0cfb563a5170-4": {
+          "nodeId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-4",
+          "propositionId": "612bf3d6-bdb5-47b9-a3a6-185015c8c414",
+          "sentenceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170",
+          "predicateArgumentStructure": {
+            "currentId": 4,
+            "parentId": 1,
+            "isMainSection": true,
+            "surface": ".",
+            "normalizedName": ".",
+            "dependType": "-",
+            "caseType": "punct",
+            "isDenialWord": false,
+            "isConditionalConnection": false,
+            "normalizedNameYomi": "",
+            "surfaceYomi": "",
+            "modalityType": "-",
+            "parallelType": "-",
+            "nodeType": 1,
+            "morphemes": [
+              "PUNCT"
+            ],
+            "caseGroupType": 0,
+            "casePhraseId": "",
+            "casePhrase": ""
+          },
+          "localContext": {
+            "lang": "en_US",
+            "namedEntities": {},
+            "rangeExpressions": {
+              "": {}
+            },
+            "categories": {},
+            "domains": {},
+            "knowledgeFeatureReferences": [],
+            "properNouns": {}
+          }
+        }
+      },
+      "edgeList": [
+        {
+          "sourceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-0",
+          "destinationId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-1",
+          "caseStr": "nsubj",
+          "dependType": "-",
+          "parallelType": "-",
+          "hasInclusion": false,
+          "logicType": "-"
+        },
+        {
+          "sourceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-2",
+          "destinationId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-3",
+          "caseStr": "det",
+          "dependType": "-",
+          "parallelType": "-",
+          "hasInclusion": false,
+          "logicType": "-"
+        },
+        {
+          "sourceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-3",
+          "destinationId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-1",
+          "caseStr": "attr",
+          "dependType": "-",
+          "parallelType": "-",
+          "hasInclusion": false,
+          "logicType": "-"
+        },
+        {
+          "sourceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-4",
+          "destinationId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-1",
+          "caseStr": "punct",
+          "dependType": "-",
+          "parallelType": "-",
+          "hasInclusion": false,
+          "logicType": "-"
+        }
+      ],
+      "knowledgeBaseSemiGlobalNode": {
+        "sentenceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170",
+        "propositionId": "612bf3d6-bdb5-47b9-a3a6-185015c8c414",
+        "documentId": "",
+        "sentence": "This is a test.",
+        "sentenceType": 1,
+        "localContextForFeature": {
+          "lang": "en_US",
+          "knowledgeFeatureReferences": []
+        }
+      },
+      "deductionResult": {
+        "authenticityType": 0,
+        "coveredPropositionEdges": [],
+        "evidenceKnowledgeList": [],
+        "deductionPhaseType": 1
+      }
+    }
+  ],
+  "deductionConfiguration": {
+    "actionModeType": 0,
+    "llmModel": "",
+    "llmModelHyperParameters": {},
+    "maxTargetKnowledgeCount": 10
+  }
+}
 ```
 
 ## Note
