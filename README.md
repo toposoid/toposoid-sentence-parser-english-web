@@ -49,7 +49,8 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
         }
       }
     }
-  ]
+  ],
+  "actionModeType": 0
 }' http://localhost:9007/analyze
 ```
 Currently, isNegativeSentence is always set to false when registering data.
