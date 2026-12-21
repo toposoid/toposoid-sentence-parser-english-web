@@ -15,7 +15,7 @@ This Microservice analyzes dependency's structure of English sentences and outpu
 
 ## Setup For Standalone
 ```bssh
-docker-compose up -d
+docker compose up -d
 ```
 The first startup takes a long time until docker pull finishes.
 
