@@ -1,25 +1,25 @@
 version: '3'
 services:
   toposoid-sentence-parser-english-web:
-    image: toposoid/toposoid-sentence-parser-english-web:0.7-SNAPSHOT
+    image: toposoid/toposoid-sentence-parser-english-web:0.7
     environment:
       - TOPOSOID_CORENLP_HOST=corenlp
       - TOPOSOID_PARSER_SPACY_MODEL_EN=en_core_web_lg
-      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
-      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015       
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015
     ports:
       - 9007:9007
     depends_on:
-      - corenlp 
+      - corenlp
       - data-accessor-redis-web
     volumes:
-      - keyshare:/tmp/share    
+      - keyshare:/tmp/share
 
   corenlp:
     image: toposoid/corenlp:3.4.2
     ports:
       - 9000:9000
-    environment:      
+    environment:
       - TOPOSOID_JVM_XMS=512m
       - TOPOSOID_JVM_XMX=2g
       - TOPOSOID_JVM_XSS=512k
@@ -30,7 +30,7 @@ services:
       - "6379:6379"
 
   data-accessor-redis-web:
-    image: toposoid/data-accessor-redis-web:0.7-SNAPSHOT
+    image: toposoid/data-accessor-redis-web:0.7
     environment:
       - PRIVATE_IP_ADDRESS=data-accessor-redis-web
       - TOPOSOID_IN_MEMORY_DB_HOST=redis
@@ -41,7 +41,7 @@ services:
     depends_on:
       - redis
     volumes:
-      - keyshare:/tmp/share    
+      - keyshare:/tmp/share
 
 volumes:
   keyshare:
